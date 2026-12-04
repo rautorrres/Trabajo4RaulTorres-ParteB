@@ -1,0 +1,45 @@
+<ion-content class="ion-padding">
+  <h1>Nuevo gasto</h1>
+  <div class="card">
+    <ion-item>
+      <ion-input label="Monto (CLP)" labelPlacement="floating" type="number" inputmode="numeric" min="1"
+        [value]="monto()" (ionInput)="monto.set($any($event.detail.value) === '' || $any($event.detail.value) == null ? null : +$any($event.detail.value))"></ion-input>
+    </ion-item>
+    @if (intento() && errorMonto) { <p class="error">{{ errorMonto }}</p> }
+    <ion-item>
+      <ion-input label="Descripción" labelPlacement="floating" maxlength="60"
+        [value]="descripcion()" (ionInput)="descripcion.set($any($event.detail.value) ?? '')"></ion-input>
+    </ion-item>
+    @if (intento() && errorDescripcion) { <p class="error">{{ errorDescripcion }}</p> }
+    <ion-item>
+      <ion-select label="Pagó" labelPlacement="floating" interface="popover" [value]="pagadoPor()"
+        (ionChange)="pagadoPor.set($event.detail.value)">
+        @for (m of cuentas.grupoActivo()?.miembros; track m.id) {
+          <ion-select-option [value]="m.id">{{ m.nombre }}</ion-select-option>
+        }
+      </ion-select>
+    </ion-item>
+    <ion-list lines="none">
+      <ion-list-header><span class="etiqueta">Se reparte entre</span></ion-list-header>
+      @for (m of cuentas.grupoActivo()?.miembros; track m.id) {
+        <ion-item>
+          <ion-checkbox [checked]="participantes().includes(m.id)" (ionChange)="alternar(m.id, $event.detail.checked)">{{ m.nombre }}</ion-checkbox>
+        </ion-item>
+      }
+    </ion-list>
+    @if (intento() && errorParticipantes) { <p class="error">{{ errorParticipantes }}</p> }
+    @if (porPersona > 0) { <p class="etiqueta">Cada uno aporta aprox. {{ porPersona | clp }}</p> }
+    <input #archivo type="file" accept="image/*" capture="environment" hidden (change)="elegirFoto($event)" />
+    @if (foto()) {
+      <div class="ion-margin-top centro">
+        <img [src]="foto()" alt="Comprobante del gasto" style="max-width:100%;max-height:160px;border-radius:12px" />
+        <ion-button fill="clear" size="small" color="medium" (click)="foto.set(null)">Quitar foto</ion-button>
+      </div>
+    } @else {
+      <ion-button fill="outline" expand="block" shape="round" class="ion-margin-top" (click)="archivo.click()">
+        <ion-icon slot="start" name="camera-outline"></ion-icon> Foto (opcional)
+      </ion-button>
+    }
+  </div>
+  <ion-button expand="block" shape="round" (click)="guardar()">Guardar gasto</ion-button>
+</ion-content>

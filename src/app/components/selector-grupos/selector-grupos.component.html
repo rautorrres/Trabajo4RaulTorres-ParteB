@@ -1,0 +1,14 @@
+<ion-content class="ion-padding">
+  <h2>Mis grupos</h2>
+  <ion-list>
+    @for (g of cuentas.grupos(); track g.id) {
+      <ion-item button detail="false" (click)="elegir(g.id)">
+        <ion-label>
+          {{ g.nombre }}
+          <p>{{ g.miembros.length }} integrantes @if (g.id === cuentas.grupoActivo()?.id) { · activo }</p>
+        </ion-label>
+      </ion-item>
+    }
+  </ion-list>
+  <ion-button expand="block" fill="outline" shape="round" class="ion-margin-top" (click)="crearOtro()">Crear o unirme a otro grupo</ion-button>
+</ion-content>

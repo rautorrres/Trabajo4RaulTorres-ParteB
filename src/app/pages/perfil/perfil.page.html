@@ -1,0 +1,43 @@
+<ion-content class="ion-padding">
+  <h1>Perfil</h1>
+  <div class="card">
+    <p class="etiqueta">Protege tus cuentas</p>
+    @if (cuentas.perfil().vinculada) {
+      <p>Cuenta vinculada con <strong>{{ cuentas.perfil().correo }}</strong>.</p>
+      <ion-button expand="block" fill="outline" shape="round" color="medium" (click)="desvincular()">Desvincular cuenta</ion-button>
+    } @else {
+      <p>Vincula tu correo para no perder tus cuentas si cambias de celular. Es opcional.</p>
+      <ion-item>
+        <ion-input label="Tu nombre" labelPlacement="floating" [value]="nombre()" (ionInput)="nombre.set($any($event.detail.value) ?? '')"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-input label="Correo" labelPlacement="floating" type="email" [value]="correo()" (ionInput)="correo.set($any($event.detail.value) ?? '')"></ion-input>
+      </ion-item>
+      <ion-button expand="block" fill="outline" shape="round" class="ion-margin-top" (click)="vincular()">
+        <ion-icon slot="start" name="link-outline"></ion-icon> Vincular cuenta
+      </ion-button>
+    }
+  </div>
+
+  <div class="card">
+    <p class="etiqueta"><ion-icon name="shield-checkmark-outline"></ion-icon> Ajustes de privacidad</p>
+    <ion-list lines="none">
+      <ion-item>
+        <ion-toggle [checked]="cuentas.perfil().ocultarMontos" (ionChange)="cuentas.actualizarPerfil({ ocultarMontos: $event.detail.checked })">Ocultar montos en Inicio</ion-toggle>
+      </ion-item>
+      <ion-item>
+        <ion-toggle [checked]="cuentas.perfil().avisarPagos" (ionChange)="cuentas.actualizarPerfil({ avisarPagos: $event.detail.checked })">Avisarme de pagos por confirmar</ion-toggle>
+      </ion-item>
+    </ion-list>
+  </div>
+
+  <div class="card">
+    <p class="etiqueta">Invitar al grupo «{{ cuentas.grupoActivo()?.nombre }}»</p>
+    <p>Genera un código y compártelo para que otra persona cree el mismo grupo en su celular.</p>
+    <ion-button expand="block" fill="outline" shape="round" (click)="generarCodigo()">Generar código de invitación</ion-button>
+    @if (codigo()) {
+      <p class="codigo">{{ codigo() }}</p>
+      <ion-button expand="block" shape="round" (click)="copiar()"><ion-icon slot="start" name="copy-outline"></ion-icon> Copiar código</ion-button>
+    }
+  </div>
+</ion-content>

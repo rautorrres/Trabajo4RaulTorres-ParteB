@@ -1,0 +1,41 @@
+<ion-content class="ion-padding">
+  <h1>Historial</h1>
+  <p class="etiqueta">Gastos y pagos del grupo · desliza un gasto para eliminarlo</p>
+  <ion-segment [value]="filtro()" (ionChange)="cambiar($event.detail.value)">
+    <ion-segment-button value="todos"><ion-label>Todos</ion-label></ion-segment-button>
+    <ion-segment-button value="gasto"><ion-label>Gastos</ion-label></ion-segment-button>
+    <ion-segment-button value="pago"><ion-label>Pagos</ion-label></ion-segment-button>
+  </ion-segment>
+
+  @if (lista().length === 0) {
+    <div class="placeholder ion-margin-top">No hay movimientos para mostrar</div>
+  } @else {
+    <ion-list lines="full" class="card sin-relleno ion-margin-top">
+      @for (m of lista(); track m.id) {
+        <ion-item-sliding #deslizable [disabled]="m.tipo !== 'gasto'">
+          <ion-item>
+            @if (m.foto) {
+              <img slot="start" class="miniatura" [src]="m.foto" alt="Comprobante" />
+            } @else {
+              <ion-icon slot="start" [name]="m.tipo === 'gasto' ? 'cart-outline' : 'swap-horizontal-outline'"></ion-icon>
+            }
+            <ion-label>
+              {{ m.descripcion }}
+              <p>
+                @if (m.tipo === 'gasto') { Pagó {{ cuentas.nombreDe(m.pagadoPor) }} · }
+                {{ m.fecha | date: 'dd/MM/yyyy' }}
+                @if (etiquetaEstado(m)) { · <strong>{{ etiquetaEstado(m) }}</strong> }
+              </p>
+            </ion-label>
+            <ion-note slot="end" [color]="m.tipo === 'gasto' ? 'dark' : m.estado === 'confirmado' || !m.estado ? 'success' : 'medium'">{{ m.monto | clp }}</ion-note>
+          </ion-item>
+          <ion-item-options side="end">
+            <ion-item-option color="danger" (click)="eliminar(m, deslizable)">
+              <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+            </ion-item-option>
+          </ion-item-options>
+        </ion-item-sliding>
+      }
+    </ion-list>
+  }
+</ion-content>

@@ -1,0 +1,19 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-back-button defaultHref="/tabs/inicio" text="Atrás"></ion-back-button></ion-buttons>
+    <ion-title>Avisos</ion-title>
+  </ion-toolbar>
+</ion-header>
+<ion-content class="ion-padding">
+  @for (p of cuentas.pendientes(); track p.id) {
+    <div class="card">
+      <p class="etiqueta">Pago por confirmar</p>
+      <p>{{ cuentas.nombreDe(p.pagadoPor) }} marcó un pago de <strong>{{ p.monto | clp }}</strong> a {{ cuentas.nombreDe(p.participantes[0]) }}. ¿Lo recibió?</p>
+      <ion-button shape="round" (click)="resolver(p.id, true)">Confirmar</ion-button>
+      <ion-button shape="round" fill="outline" color="danger" (click)="resolver(p.id, false)">No lo he recibido</ion-button>
+    </div>
+  } @empty {
+    <div class="placeholder">No tienes avisos pendientes</div>
+  }
+  <p class="etiqueta centro">En esta versión el mismo dispositivo hace de pagador y de receptor para poder probar el flujo</p>
+</ion-content>

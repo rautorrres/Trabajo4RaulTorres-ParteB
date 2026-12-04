@@ -1,0 +1,40 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-back-button defaultHref="/tabs/inicio" text="Atrás"></ion-back-button></ion-buttons>
+    <ion-title>Saldar deuda</ion-title>
+  </ion-toolbar>
+</ion-header>
+<ion-content class="ion-padding">
+  <p class="etiqueta">Transferencias sugeridas (las mínimas para dejar todo en cero)</p>
+  @if (cuentas.sugerencias().length === 0) {
+    <div class="card centro">
+      <ion-icon name="checkmark-circle-outline" style="font-size:40px;color:#1e8e5a"></ion-icon>
+      <p>No hay deudas por saldar en este grupo.</p>
+    </div>
+  } @else {
+    @for (t of cuentas.sugerencias(); track t.desde + t.hacia) {
+      <div class="card">
+        <p class="fila">
+          <strong>{{ cuentas.nombreDe(t.desde) }}</strong>
+          <ion-icon name="arrow-forward-outline"></ion-icon>
+          <strong>{{ cuentas.nombreDe(t.hacia) }}</strong>
+        </p>
+        <h2 style="margin:4px 0 12px">{{ t.monto | clp }}</h2>
+        <ion-button expand="block" shape="round" (click)="marcar(t)">Marcar como pagado</ion-button>
+      </div>
+    }
+  }
+  <p class="centro etiqueta">El pago queda «esperando confirmación» hasta que el receptor confirme</p>
+
+  @if (cuentas.pendientes().length > 0) {
+    <p class="etiqueta ion-margin-top">Esperando confirmación</p>
+    <ion-list lines="full" class="card sin-relleno">
+      @for (p of cuentas.pendientes(); track p.id) {
+        <ion-item>
+          <ion-label>{{ p.descripcion }}</ion-label>
+          <span slot="end">{{ p.monto | clp }}</span>
+        </ion-item>
+      }
+    </ion-list>
+  }
+</ion-content>

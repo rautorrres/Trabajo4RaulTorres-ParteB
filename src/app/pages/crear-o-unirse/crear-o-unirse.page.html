@@ -1,0 +1,25 @@
+<ion-content class="ion-padding">
+  <h1>Crear o unirse</h1>
+  <div class="card">
+    <p class="etiqueta">Crear un grupo</p>
+    <ion-item>
+      <ion-input label="Nombre del grupo" labelPlacement="floating" placeholder="Casa Los Aromos"
+        [value]="nombre()" (ionInput)="nombre.set($any($event.detail.value) ?? '')"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-input label="Integrantes (separados por coma)" labelPlacement="floating" placeholder="Camila, Diego"
+        [value]="integrantes()" (ionInput)="integrantes.set($any($event.detail.value) ?? '')"></ion-input>
+    </ion-item>
+    <p class="etiqueta">Tú ya estás incluido como «Yo»</p>
+    <ion-button expand="block" shape="round" (click)="crear()">Crear grupo</ion-button>
+  </div>
+  <div class="card">
+    <p class="etiqueta">Unirme con un código</p>
+    <ion-item>
+      <ion-input label="Código o enlace de invitación" labelPlacement="floating"
+        [value]="codigo()" (ionInput)="codigo.set($any($event.detail.value) ?? '')"></ion-input>
+    </ion-item>
+    <ion-button expand="block" fill="outline" shape="round" (click)="unirse()">Unirme</ion-button>
+  </div>
+  <ion-button expand="block" fill="clear" shape="round" (click)="ejemplo()">Probar con datos de ejemplo</ion-button>
+</ion-content>

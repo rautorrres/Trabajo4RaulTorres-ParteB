@@ -1,0 +1,29 @@
+:root {
+  --ion-font-family: 'Inter', Roboto, -apple-system, 'Segoe UI', sans-serif;
+  --ion-background-color: #f5f8f8;
+  --ion-text-color: #14232b;
+  --ion-color-primary: #0e7c7b;
+  --ion-color-primary-rgb: 14,124,123;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255,255,255;
+  --ion-color-primary-shade: #0c6d6c;
+  --ion-color-primary-tint: #268988;
+  --ion-color-success: #1e8e5a;
+  --ion-color-warning: #f5a623;
+  --ion-color-danger: #c0392b;
+  --ion-tab-bar-background: #ffffff;
+}
+.ion-color-primary { --ion-color-base: var(--ion-color-primary); --ion-color-contrast: #fff; --ion-color-shade: var(--ion-color-primary-shade); --ion-color-tint: var(--ion-color-primary-tint); }
+.card { background:#fff; border:1px solid #e1ebec; border-radius:16px; padding:16px; margin:0 0 16px; }
+.etiqueta { font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:#5a6b73; font-weight:600; }
+.placeholder { border:2px dashed #b9cfd0; border-radius:16px; padding:24px 16px; text-align:center; color:#5a6b73; margin:0 0 16px; }
+.centro { text-align:center; }
+.error { color:#c0392b; font-size:13px; margin:4px 16px 8px; }
+.sin-relleno { padding:0; overflow:hidden; }
+.monto-pos { color:#1e8e5a; font-weight:700; }
+.monto-neg { color:#c0392b; font-weight:700; }
+.monto-cero { color:#5a6b73; font-weight:700; }
+.fila { display:flex; align-items:center; gap:8px; font-size:17px; margin:0; }
+.codigo { font-family: monospace; font-size:12px; word-break:break-all; background:#eef5f5; border-radius:8px; padding:10px; user-select:all; }
+.insignia { position:absolute; top:2px; right:0; font-size:10px; }
+.miniatura { width:44px; height:44px; object-fit:cover; border-radius:8px; margin-right:12px; }

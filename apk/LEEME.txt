@@ -1,0 +1,3 @@
+Aquí va el APK sin firmar: CuentaClara-release-unsigned.apk
+Se genera con los pasos de la sección «Generar el APK» del README.md de la raíz.
+(La plataforma Android del proyecto está en la carpeta android/.)

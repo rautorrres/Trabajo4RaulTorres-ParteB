@@ -1,5 +1,7 @@
 # CuentaClara · Parte B (Unidad 4)
 
+> **APK para instalar en Android:** `apk/app-debug.apk`. Es un APK firmado con la clave de depuración, generado automáticamente desde este mismo código por GitHub Actions (workflow «Generar APK de depuracion», pestaña Actions). Para probarlo en un teléfono: descargar el archivo, abrirlo y permitir la instalación de orígenes desconocidos. El APK sin firmar (`apk/CuentaClara-release-unsigned.apk`) se conserva como evidencia del build de release.
+
 Taller de Dispositivos Móviles · UNIACC · Alumno: Raúl Torres · Docente: José Luis Pino Cofre
 
 CuentaClara ayuda a un grupo (casa, viaje, pichanga) a llevar los gastos compartidos y saber quién le debe a quién, sin registrarse. Esta entrega es la **Parte B de la Unidad 4**: parte del trabajo de la Parte A, completa el 50 % restante del contenido, agrega dos componentes nuevos y deja lista la plataforma Android para generar el **APK sin firmar** (carpeta `apk/`). Tecnología: Ionic 8 + Angular 20 + Capacitor 7.
